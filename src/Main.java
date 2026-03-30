@@ -4,25 +4,34 @@ public class Main {
     public static void main(String[] args) {
 
         Scanner scanner = new Scanner(System.in);
-        int countDownInMinutes = scanner.nextInt();
+        int hours = scanner.nextInt();
+        int minutes = scanner.nextInt();
 
-        if (countDownInMinutes < 0 || countDownInMinutes > 60) {
+        if (minutes < 0 || minutes > 59 || hours < 0) {
             System.out.println("Invalid input");
+            return;
         }
 
-        for (int minutes = countDownInMinutes; minutes >= 0; minutes--) {
-            int displayMinutes = minutes - 1;
-            for (int displaySeconds = 59; displaySeconds >= 0; displaySeconds--)  {
-                System.out.println(displayMinutes + ":" + displaySeconds + " minute(s) left");
+        int totalSeconds = hours * 3600 + minutes * 60;
 
-                try {
-                    Thread.sleep(1000); //waits 1 minute (60000 ms)
+        while (totalSeconds >= 0) {
 
-                } catch (InterruptedException e) {
-                    e.printStackTrace();
-                }
+            int displayHours = totalSeconds / 3600;
+            int displayMinutes = (totalSeconds % 3600) / 60;
+            int displaySeconds = totalSeconds % 60;
+
+            System.out.printf("%02d:%02d:%02d minute(s) left%n",
+                displayHours, displayMinutes, displaySeconds);
+
+            try {
+                Thread.sleep(1000);
+            } catch (InterruptedException e) {
+                e.printStackTrace();
             }
+
+            totalSeconds--;
         }
+
         System.out.println("Time's up!");
         scanner.close();
     }
